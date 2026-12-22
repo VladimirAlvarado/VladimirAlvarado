@@ -2,15 +2,14 @@
 <html lang="es"><head><meta charset="utf-8">
 <!-- Piezas del perfil de GitHub. Cada pieza se pinta sola (?que=…&tema=claro|oscuro) y generar.mjs la guarda como PNG.
      GitHub muestra la versión clara u oscura según el tema de quien visita: las dos deben leerse bien sobre el fondo
-     de GitHub (#FFFFFF y #0D1117). Por eso la portada va sobre el azul de Alvanta en ambos temas y las escenas de las
-     tarjetas llevan color propio: sobre el fondo oscuro de GitHub no se pierden. -->
+     de GitHub (#FFFFFF y #0D1117). La portada va sobre el azul de Alvanta en ambos temas; lo demás no lleva íconos. -->
 <style>
 @font-face{font-family:D;src:url(InterDisplay-Bold.woff2);font-weight:700}
 @font-face{font-family:D;src:url(InterDisplay-ExtraBold.woff2);font-weight:800}
 @font-face{font-family:D;src:url(InterDisplay-SemiBold.woff2);font-weight:600}
 @font-face{font-family:T;src:url(InterVariable.woff2);font-weight:100 900}
-:root{--tarjeta:#FFFFFF;--borde:#D0D7DE;--tinta:#0B1B33;--tinta-2:#4A5668;--tinta-3:#6E7781;--azul:#011C3F;--enlace:#0969DA;--suave:#F6F8FA}
-.oscuro{--tarjeta:#161B22;--borde:#3D444D;--tinta:#F0F6FC;--tinta-2:#C9D1D9;--tinta-3:#9198A1;--enlace:#4493F8;--suave:#0D1117}
+:root{--tinta:#1D1D1F;--tinta-2:#5E6670;--regla:#D8DEE4;--enlace:#0969DA;--losa:#F5F5F7}
+.oscuro{--tinta:#F0F6FC;--tinta-2:#9DA7B3;--regla:#30363D;--enlace:#4493F8;--losa:#161B22}
 *{box-sizing:border-box}
 body{margin:0;background:transparent;font-family:T,sans-serif;-webkit-font-smoothing:antialiased;color:var(--tinta)}
 
@@ -25,36 +24,48 @@ body{margin:0;background:transparent;font-family:T,sans-serif;-webkit-font-smoot
 .portada .hecho b{display:block;font-family:D;font-weight:700;font-size:30px;letter-spacing:-.015em}
 .portada .hecho span{display:block;margin-top:4px;font-size:19px;color:#9FB3CF}
 
-/* Qué hago: tres columnas */
-.servicios{width:1280px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.servicio{padding:30px 30px 32px;border:1px solid var(--borde);border-radius:20px;background:var(--tarjeta)}
-.servicio .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#E7EEF9;color:#011C3F}
-.oscuro .servicio .ico{background:#1F2A3C;color:#9CC2FF}
-.servicio .ico svg{width:28px;height:28px}
-.servicio h3{margin:20px 0 0;font-family:D;font-weight:700;font-size:28px;letter-spacing:-.015em}
-.servicio p{margin:10px 0 0;font-size:20px;line-height:1.45;color:var(--tinta-2)}
+/* Las piezas de texto van sin caja y sin íconos, sobre fondo transparente: se leen como parte de la página de
+   GitHub. La jerarquía la dan el peso, el tamaño y el gris, y las separa una línea fina. */
+.servicios{width:1280px;display:grid;grid-template-columns:repeat(3,1fr)}
+.servicios .servicio{padding:6px 44px 8px}
+.servicios .servicio:first-child{padding-left:0}
+.servicios .servicio:last-child{padding-right:0}
+.servicios .servicio + .servicio{border-left:1px solid var(--regla)}
+.servicio h3,.servicios-movil h3{margin:0;font-family:D;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.servicio h3{font-size:36px}
+.servicio p{margin:14px 0 0;font-size:25px;line-height:1.5;color:var(--tinta-2)}
+.servicios-movil{width:800px}
+.servicios-movil > div{padding:40px 0}
+.servicios-movil > div:first-child{padding-top:4px}
+.servicios-movil > div + div{border-top:1px solid var(--regla)}
+.servicios-movil h3{font-size:54px}
+.servicios-movil p{margin:16px 0 0;font-size:38px;line-height:1.45;color:var(--tinta-2)}
 
-/* Tarjeta de proyecto */
-.tarjeta{width:620px;height:600px;border:1px solid var(--borde);border-radius:22px;overflow:hidden;background:var(--tarjeta);display:flex;flex-direction:column}
-.escena{flex:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.telefono{width:210px;height:310px;margin-bottom:-70px;border-radius:32px;border:8px solid #10141A;background:#10141A;overflow:hidden;box-shadow:0 20px 44px rgba(1,28,63,.28)}
-.telefono img{width:100%;display:block}
-.navegador{width:530px;height:300px;margin-bottom:-36px;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 20px 44px rgba(1,28,63,.28)}
-.navegador .barra{height:26px;background:#E9ECEF;display:flex;align-items:center;gap:6px;padding:0 12px}
-.navegador .barra i{width:9px;height:9px;border-radius:50%;background:#C3C9D0}
+.stack{width:1280px}
+.stack .fila{display:grid;grid-template-columns:340px 1fr;padding:24px 0;border-top:1px solid var(--regla)}
+.stack .fila:last-child{border-bottom:1px solid var(--regla)}
+.stack b{font-family:D;font-weight:600;font-size:28px;letter-spacing:-.01em}
+.stack span{font-size:28px;line-height:1.45;color:var(--tinta-2)}
+.stack-movil{width:800px}
+.stack-movil .fila{padding:32px 0;border-top:1px solid var(--regla)}
+.stack-movil .fila:last-child{border-bottom:1px solid var(--regla)}
+.stack-movil b{display:block;font-family:D;font-weight:600;font-size:42px;letter-spacing:-.01em}
+.stack-movil span{display:block;margin-top:8px;font-size:38px;line-height:1.45;color:var(--tinta-2)}
+
+/* Tarjeta de proyecto: una sola superficie gris, el texto arriba y el teléfono o la ventana saliendo por abajo */
+.tarjeta{width:620px;height:660px;border-radius:30px;overflow:hidden;background:var(--losa);display:flex;flex-direction:column;align-items:center;text-align:center}
+.oscuro .tarjeta{box-shadow:inset 0 0 0 1px #262C36}
+.tarjeta h2{margin:46px 0 0;font-family:D;font-weight:700;font-size:48px;letter-spacing:-.025em;line-height:1.05}
+.tarjeta p{margin:12px 0 0;max-width:500px;font-size:25px;line-height:1.4;color:var(--tinta-2)}
+.tarjeta .dominio{margin-top:14px;font-size:22px;font-weight:500;color:var(--enlace)}
+.escena{flex:1;min-height:0;width:100%;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;padding-top:40px}
+.telefono{flex:none;width:250px;height:540px;border-radius:36px;border:9px solid #0B0D10;background:#0B0D10;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.16)}
+.telefono img{width:100%;display:block;border-radius:27px}
+.navegador{flex:none;width:540px;height:420px;border-radius:14px 14px 0 0;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.16)}
+.navegador .barra{height:28px;background:#E8EAED;display:flex;align-items:center;gap:7px;padding:0 13px}
+.navegador .barra i{width:10px;height:10px;border-radius:50%;background:#C4C8CE}
 .navegador img{width:100%;display:block}
-.texto{flex:none;height:220px;padding:26px 32px 28px;border-top:1px solid var(--borde)}
-.texto .tipo{font-size:19px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-3)}
-.texto h2{margin:8px 0 0;font-family:D;font-weight:700;font-size:42px;letter-spacing:-.02em}
-.texto p{margin:8px 0 0;font-size:25px;line-height:1.35;color:var(--tinta-2)}
 
-/* Servicio suelto: se ve a 268 px en escritorio (tres por fila) y uno por fila en el celular */
-.servicio1{width:560px;height:430px;padding:40px 40px 44px;border:1px solid var(--borde);border-radius:26px;background:var(--tarjeta)}
-.servicio1 .ico{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:#E7EEF9;color:#011C3F}
-.oscuro .servicio1 .ico{background:#1F2A3C;color:#9CC2FF}
-.servicio1 .ico svg{width:38px;height:38px}
-.servicio1 h3{margin:26px 0 0;font-family:D;font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1.1}
-.servicio1 p{margin:14px 0 0;font-size:29px;line-height:1.4;color:var(--tinta-2)}
 /* Portada para el celular: apilada y con letra grande */
 .portada-movil{width:800px;padding:56px 56px 52px;border-radius:28px;background:#011C3F;color:#fff}
 .portada-movil .logo{width:280px;display:block}
@@ -66,43 +77,23 @@ body{margin:0;background:transparent;font-family:T,sans-serif;-webkit-font-smoot
 .portada-movil .hecho:last-child{border-bottom:0;padding-bottom:0}
 .portada-movil .hecho b{display:block;font-family:D;font-weight:700;font-size:40px}
 .portada-movil .hecho span{display:block;margin-top:6px;font-size:28px;color:#9FB3CF}
-/* Tecnologías para el celular: una columna y letra grande */
-.stack-movil{width:700px;padding:44px 44px 48px;border:1px solid var(--borde);border-radius:26px;background:var(--tarjeta)}
-.stack-movil > div + div{margin-top:36px}
-.stack-movil h3{margin:0 0 16px;font-family:D;font-weight:700;font-size:38px}
-.stack-movil .chips{display:flex;flex-wrap:wrap;gap:12px}
-.stack-movil .chip{padding:12px 20px;border-radius:14px;background:var(--suave);border:1px solid var(--borde);font-size:29px;font-weight:500;color:var(--tinta-2)}
-/* Botones */
-.boton1{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:24px;font-family:D;font-weight:600;font-size:18px;border:1px solid var(--borde);color:var(--tinta);background:var(--tarjeta)}
-.boton1.principal{background:#011C3F;color:#fff;border-color:#011C3F}
-.oscuro .boton1.principal{background:#F0F6FC;color:#0D1117;border-color:#F0F6FC}
-.boton1 svg{width:20px;height:20px}
-
-/* Con qué trabajo */
-.stack{width:880px;padding:36px 40px;border:1px solid var(--borde);border-radius:22px;background:var(--tarjeta);display:grid;grid-template-columns:repeat(2,1fr);gap:30px 36px}
-.stack h3{margin:0 0 14px;font-family:D;font-weight:700;font-size:24px}
-.stack .chips{display:flex;flex-wrap:wrap;gap:8px}
-.stack .chip{padding:9px 15px;border-radius:10px;background:var(--suave);border:1px solid var(--borde);font-size:19px;font-weight:500;color:var(--tinta-2)}
 </style></head>
 <body>
 <div id="lienzo"></div>
 <script>
 const q = new URLSearchParams(location.search), oscuro = q.get('tema') === 'oscuro';
 document.body.className = oscuro ? 'oscuro' : '';
-const SVG = {
-  sitio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>',
-  correo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-  redes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
-  web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>',
-  movil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
-  auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>',
-};
 const PROYECTOS = {
-  donemos: { tipo: 'Salud · App web instalable', nombre: 'Donemos', texto: 'Conecta a quien necesita donantes de sangre con donantes compatibles cerca del hospital.', fondo: '#FBE3E7', captura: 'capturas/donemos-app.png', disp: 'telefono' },
-  preciocabal: { tipo: 'Comparador · Sitio web', nombre: 'Precio Cabal', texto: 'Compara el precio de la misma medicina en farmacias y supermercados.', fondo: '#DCE7F7', captura: 'capturas/preciocabal-pc.png', disp: 'navegador' },
-  pisto: { tipo: 'Finanzas · App web instalable', nombre: 'Pisto', texto: 'Finanzas personales para El Salvador: gastos, presupuestos y metas.', fondo: '#DFE6FA', captura: 'capturas/pisto-cel.png', disp: 'telefono' },
-  tipster: { tipo: 'Proyecto para cliente · Sitio y panel', nombre: 'SanFernandoSV', texto: 'Sitio y panel para un tipster deportivo: picks, resultados y comunidad.', fondo: '#D9E0EA', captura: 'capturas/tipster-pc.png', disp: 'navegador' },
+  donemos: { nombre: 'Donemos', texto: 'Conecta a quien necesita donantes de sangre con donantes compatibles cerca del hospital.', dominio: 'donemos.alvantatechnologies.com', captura: 'capturas/donemos-app.png', disp: 'telefono' },
+  preciocabal: { nombre: 'Precio Cabal', texto: 'Compara el precio de la misma medicina en farmacias y supermercados.', dominio: 'preciocabal.com', captura: 'capturas/preciocabal-pc.png', disp: 'navegador' },
+  pisto: { nombre: 'Pisto', texto: 'Finanzas personales para El Salvador: gastos, presupuestos y metas.', dominio: 'pistofinanzas.com', captura: 'capturas/pisto-cel.png', disp: 'telefono' },
+  tipster: { nombre: 'SanFernandoSV', texto: 'Sitio y panel para un tipster deportivo, hecho para un cliente.', dominio: 'sanfernandotipster.com', captura: 'capturas/tipster-pc.png', disp: 'navegador' },
 };
+const SERVICIOS = [['Sistemas web', 'A la medida de cada negocio: paneles, tiendas, reservas y sistemas internos.'],
+  ['Apps para el celular', 'Se instalan desde el navegador y funcionan como una app: en el inicio del teléfono, pantalla completa y avisos.'],
+  ['Automatización', 'Lo que hoy se hace a mano, resuelto con formularios, reportes y avisos automáticos.']];
+const STACK = [['Web', 'HTML, CSS, JavaScript, PHP, Laravel, Blade y Tailwind'], ['Apps', 'Apps instalables (PWA), React Native y Expo'],
+  ['Datos', 'MySQL, SQLite, Cloudflare D1 y Google Apps Script'], ['Calidad', 'Pruebas automáticas con Playwright y revisiones de seguridad']];
 const que = q.get('que');
 let html = '';
 if (que === 'portada') {
@@ -112,37 +103,19 @@ if (que === 'portada') {
     <div class="hechos"><div class="hecho"><b>4 productos en línea</b><span>Usados en El Salvador</span></div>
       <div class="hecho"><b>Primero el celular</b><span>Probado en iPhone y Android</span></div>
       <div class="hecho"><b>Seguridad desde el inicio</b><span>Roles, límites y datos protegidos</span></div></div></div>`;
-} else if (que === 'servicios') {
-  const S = [['web', 'Sistemas web a la medida', 'Paneles, tiendas, reservas y sistemas internos hechos para la forma de trabajar de cada negocio.'],
-    ['movil', 'Apps para el celular', 'Aplicaciones que se instalan desde el navegador, con avisos y funcionamiento de app nativa.'],
-    ['auto', 'Automatización', 'Procesos que hoy se hacen a mano, resueltos con formularios, reportes y avisos automáticos.']];
-  html = `<div class="pieza servicios">${S.map(([i, t, p]) => `<div class="servicio"><div class="ico">${SVG[i]}</div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>`;
+} else if (que === 'servicios' || que === 'servicios-movil') {
+  html = `<div class="pieza ${que}">${SERVICIOS.map(([t, p]) => `<div class="servicio"><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>`;
 } else if (que === 'portada-movil') {
   html = `<div class="pieza portada-movil"><img class="logo" src="logo-blanco.png" alt=""><span class="marca">ALVANTA TECHNOLOGIES · EL SALVADOR</span>
     <h1>Vladimir Alvarado</h1><p class="propuesta">Desarrollo aplicaciones web y móviles que resuelven problemas reales, de la idea a la publicación.</p>
     <div class="hechos"><div class="hecho"><b>4 productos en línea</b><span>Usados en El Salvador</span></div><div class="hecho"><b>Primero el celular</b><span>Probado en iPhone y Android</span></div>
     <div class="hecho"><b>Seguridad desde el inicio</b><span>Roles, límites y datos protegidos</span></div></div></div>`;
-} else if (que.startsWith('servicio-')) {
-  const S = { web: ['Sistemas web a la medida', 'Paneles, tiendas, reservas y sistemas internos hechos para cada negocio.'],
-    movil: ['Apps para el celular', 'Se instalan desde el navegador, con avisos y funcionamiento de app nativa.'],
-    auto: ['Automatización', 'Lo que hoy se hace a mano, resuelto con formularios, reportes y avisos.'] };
-  const k = que.slice(9), [t, p2] = S[k];
-  html = `<div class="pieza servicio1"><div class="ico">${SVG[k]}</div><h3>${t}</h3><p>${p2}</p></div>`;
-} else if (que === 'stack-movil') {
-  const G = [['Web', ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel', 'Blade', 'Tailwind']], ['Apps', ['Apps instalables (PWA)', 'React Native', 'Expo']],
-    ['Datos y automatización', ['MySQL', 'SQLite', 'Google Apps Script']], ['Calidad', ['Pruebas automáticas', 'Playwright', 'Revisiones de seguridad']]];
-  html = `<div class="pieza stack-movil">${G.map(([t, xs]) => `<div><h3>${t}</h3><div class="chips">${xs.map(x => `<span class="chip">${x}</span>`).join('')}</div></div>`).join('')}</div>`;
-} else if (que.startsWith('boton-')) {
-  const B = { sitio: ['alvantatechnologies.com', true], correo: ['Escribime', false], redes: ['Redes', false] }[que.slice(6)];
-  html = `<span class="pieza boton1 ${B[1] ? 'principal' : ''}">${SVG[que.slice(6)]}${B[0]}</span>`;
-} else if (que === 'stack') {
-  const G = [['Web', ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel', 'Blade', 'Tailwind']], ['Apps', ['Apps instalables (PWA)', 'React Native', 'Expo']],
-    ['Datos y automatización', ['MySQL', 'SQLite', 'Google Apps Script']], ['Calidad', ['Pruebas automáticas', 'Playwright', 'Revisiones de seguridad']]];
-  html = `<div class="pieza stack">${G.map(([t, xs]) => `<div><h3>${t}</h3><div class="chips">${xs.map(x => `<span class="chip">${x}</span>`).join('')}</div></div>`).join('')}</div>`;
+} else if (que === 'stack' || que === 'stack-movil') {
+  html = `<div class="pieza ${que}">${STACK.map(([t, x]) => `<div class="fila"><b>${t}</b><span>${x}</span></div>`).join('')}</div>`;
 } else if (PROYECTOS[que]) {
   const p = PROYECTOS[que];
   const disp = p.disp === 'telefono' ? `<div class="telefono"><img src="${p.captura}"></div>` : `<div class="navegador"><div class="barra"><i></i><i></i><i></i></div><img src="${p.captura}"></div>`;
-  html = `<div class="pieza tarjeta"><div class="escena" style="background:${p.fondo}">${disp}</div><div class="texto"><div class="tipo">${p.tipo}</div><h2>${p.nombre}</h2><p>${p.texto}</p></div></div>`;
+  html = `<div class="pieza tarjeta"><h2>${p.nombre}</h2><p>${p.texto}</p><span class="dominio">${p.dominio}</span><div class="escena">${disp}</div></div>`;
 }
 document.getElementById('lienzo').innerHTML = html;
 </script>
