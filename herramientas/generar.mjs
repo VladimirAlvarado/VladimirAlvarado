@@ -4,7 +4,7 @@ import { chromium } from '/Users/vladimiralvarado/Desktop/SistemasPersonales/Com
 const aqui = new URL('.', import.meta.url).pathname;
 const b = await chromium.launch({ channel: 'chrome' });
 const p = await b.newPage({ viewport: { width: 1400, height: 700 }, deviceScaleFactor: 2 });
-for (const que of ['portada', 'servicios', 'boton-sitio', 'boton-correo', 'boton-redes', 'stack', 'donemos', 'preciocabal', 'pisto', 'tipster']) {
+for (const que of ['portada', 'portada-movil', 'servicio-web', 'servicio-movil', 'servicio-auto', 'boton-sitio', 'boton-correo', 'boton-redes', 'stack', 'stack-movil', 'donemos', 'preciocabal', 'pisto', 'tipster']) {
   for (const tema of ['claro', 'oscuro']) {
     await p.goto(`file://${aqui}plantillas.html?que=${que}&tema=${tema}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
     await p.locator('.pieza').screenshot({ path: `${aqui}../assets/${que}-${tema}.png`, omitBackground: true });

@@ -35,7 +35,7 @@ body{margin:0;background:transparent;font-family:T,sans-serif;-webkit-font-smoot
 .servicio p{margin:10px 0 0;font-size:20px;line-height:1.45;color:var(--tinta-2)}
 
 /* Tarjeta de proyecto */
-.tarjeta{width:620px;height:540px;border:1px solid var(--borde);border-radius:22px;overflow:hidden;background:var(--tarjeta);display:flex;flex-direction:column}
+.tarjeta{width:620px;height:600px;border:1px solid var(--borde);border-radius:22px;overflow:hidden;background:var(--tarjeta);display:flex;flex-direction:column}
 .escena{flex:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .telefono{width:210px;height:310px;margin-bottom:-70px;border-radius:32px;border:8px solid #10141A;background:#10141A;overflow:hidden;box-shadow:0 20px 44px rgba(1,28,63,.28)}
 .telefono img{width:100%;display:block}
@@ -43,11 +43,35 @@ body{margin:0;background:transparent;font-family:T,sans-serif;-webkit-font-smoot
 .navegador .barra{height:26px;background:#E9ECEF;display:flex;align-items:center;gap:6px;padding:0 12px}
 .navegador .barra i{width:9px;height:9px;border-radius:50%;background:#C3C9D0}
 .navegador img{width:100%;display:block}
-.texto{flex:none;height:178px;padding:24px 30px 26px;border-top:1px solid var(--borde)}
-.texto .tipo{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-3)}
-.texto h2{margin:6px 0 0;font-family:D;font-weight:700;font-size:32px;letter-spacing:-.02em}
-.texto p{margin:6px 0 0;font-size:19px;line-height:1.4;color:var(--tinta-2)}
+.texto{flex:none;height:220px;padding:26px 32px 28px;border-top:1px solid var(--borde)}
+.texto .tipo{font-size:19px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta-3)}
+.texto h2{margin:8px 0 0;font-family:D;font-weight:700;font-size:42px;letter-spacing:-.02em}
+.texto p{margin:8px 0 0;font-size:25px;line-height:1.35;color:var(--tinta-2)}
 
+/* Servicio suelto: se ve a 268 px en escritorio (tres por fila) y uno por fila en el celular */
+.servicio1{width:560px;height:430px;padding:40px 40px 44px;border:1px solid var(--borde);border-radius:26px;background:var(--tarjeta)}
+.servicio1 .ico{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:#E7EEF9;color:#011C3F}
+.oscuro .servicio1 .ico{background:#1F2A3C;color:#9CC2FF}
+.servicio1 .ico svg{width:38px;height:38px}
+.servicio1 h3{margin:26px 0 0;font-family:D;font-weight:700;font-size:44px;letter-spacing:-.02em;line-height:1.1}
+.servicio1 p{margin:14px 0 0;font-size:29px;line-height:1.4;color:var(--tinta-2)}
+/* Portada para el celular: apilada y con letra grande */
+.portada-movil{width:800px;padding:56px 56px 52px;border-radius:28px;background:#011C3F;color:#fff}
+.portada-movil .logo{width:280px;display:block}
+.portada-movil .marca{display:block;margin-top:34px;font-size:24px;font-weight:600;letter-spacing:.04em;color:#9FB3CF}
+.portada-movil h1{margin:14px 0 0;font-family:D;font-weight:800;font-size:96px;letter-spacing:-.035em;line-height:1}
+.portada-movil .propuesta{margin:22px 0 0;font-family:D;font-weight:600;font-size:42px;line-height:1.25;color:#D6E2F2}
+.portada-movil .hechos{margin:40px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.portada-movil .hecho{padding:24px 0;border-bottom:1px solid rgba(255,255,255,.10)}
+.portada-movil .hecho:last-child{border-bottom:0;padding-bottom:0}
+.portada-movil .hecho b{display:block;font-family:D;font-weight:700;font-size:40px}
+.portada-movil .hecho span{display:block;margin-top:6px;font-size:28px;color:#9FB3CF}
+/* Tecnologías para el celular: una columna y letra grande */
+.stack-movil{width:700px;padding:44px 44px 48px;border:1px solid var(--borde);border-radius:26px;background:var(--tarjeta)}
+.stack-movil > div + div{margin-top:36px}
+.stack-movil h3{margin:0 0 16px;font-family:D;font-weight:700;font-size:38px}
+.stack-movil .chips{display:flex;flex-wrap:wrap;gap:12px}
+.stack-movil .chip{padding:12px 20px;border-radius:14px;background:var(--suave);border:1px solid var(--borde);font-size:29px;font-weight:500;color:var(--tinta-2)}
 /* Botones */
 .boton1{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:24px;font-family:D;font-weight:600;font-size:18px;border:1px solid var(--borde);color:var(--tinta);background:var(--tarjeta)}
 .boton1.principal{background:#011C3F;color:#fff;border-color:#011C3F}
@@ -93,6 +117,21 @@ if (que === 'portada') {
     ['movil', 'Apps para el celular', 'Aplicaciones que se instalan desde el navegador, con avisos y funcionamiento de app nativa.'],
     ['auto', 'Automatización', 'Procesos que hoy se hacen a mano, resueltos con formularios, reportes y avisos automáticos.']];
   html = `<div class="pieza servicios">${S.map(([i, t, p]) => `<div class="servicio"><div class="ico">${SVG[i]}</div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>`;
+} else if (que === 'portada-movil') {
+  html = `<div class="pieza portada-movil"><img class="logo" src="logo-blanco.png" alt=""><span class="marca">ALVANTA TECHNOLOGIES · EL SALVADOR</span>
+    <h1>Vladimir Alvarado</h1><p class="propuesta">Desarrollo aplicaciones web y móviles que resuelven problemas reales, de la idea a la publicación.</p>
+    <div class="hechos"><div class="hecho"><b>4 productos en línea</b><span>Usados en El Salvador</span></div><div class="hecho"><b>Primero el celular</b><span>Probado en iPhone y Android</span></div>
+    <div class="hecho"><b>Seguridad desde el inicio</b><span>Roles, límites y datos protegidos</span></div></div></div>`;
+} else if (que.startsWith('servicio-')) {
+  const S = { web: ['Sistemas web a la medida', 'Paneles, tiendas, reservas y sistemas internos hechos para cada negocio.'],
+    movil: ['Apps para el celular', 'Se instalan desde el navegador, con avisos y funcionamiento de app nativa.'],
+    auto: ['Automatización', 'Lo que hoy se hace a mano, resuelto con formularios, reportes y avisos.'] };
+  const k = que.slice(9), [t, p2] = S[k];
+  html = `<div class="pieza servicio1"><div class="ico">${SVG[k]}</div><h3>${t}</h3><p>${p2}</p></div>`;
+} else if (que === 'stack-movil') {
+  const G = [['Web', ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel', 'Blade', 'Tailwind']], ['Apps', ['Apps instalables (PWA)', 'React Native', 'Expo']],
+    ['Datos y automatización', ['MySQL', 'SQLite', 'Google Apps Script']], ['Calidad', ['Pruebas automáticas', 'Playwright', 'Revisiones de seguridad']]];
+  html = `<div class="pieza stack-movil">${G.map(([t, xs]) => `<div><h3>${t}</h3><div class="chips">${xs.map(x => `<span class="chip">${x}</span>`).join('')}</div></div>`).join('')}</div>`;
 } else if (que.startsWith('boton-')) {
   const B = { sitio: ['alvantatechnologies.com', true], correo: ['Escribime', false], redes: ['Redes', false] }[que.slice(6)];
   html = `<span class="pieza boton1 ${B[1] ? 'principal' : ''}">${SVG[que.slice(6)]}${B[0]}</span>`;
