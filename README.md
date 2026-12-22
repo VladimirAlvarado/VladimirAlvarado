@@ -1,4 +1,4 @@
-<a href="https://alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portada-oscuro.png"><img src="assets/portada-claro.png" alt="Vladimir Alvarado · Alvanta Technologies, El Salvador. Desarrollo aplicaciones web y móviles que resuelven problemas reales, de la idea a la publicación. 4 productos en línea · Primero el celular · Seguridad desde el inicio."></picture></a>
+<a href="https://alvantatechnologies.com"><picture><source media="(max-width: 700px)" srcset="assets/portada-animada-movil.svg"><img src="assets/portada-animada.svg" width="100%" alt="Vladimir Alvarado · Alvanta Technologies, El Salvador. Desarrollo aplicaciones web y móviles que resuelven problemas reales, de la idea a la publicación. 4 productos en línea · Primero el celular · Seguridad desde el inicio."></picture></a>
 
 <p align="center">
   <a href="https://alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-sitio-oscuro.png"><img src="assets/boton-sitio-claro.png" alt="alvantatechnologies.com" height="40"></picture></a>

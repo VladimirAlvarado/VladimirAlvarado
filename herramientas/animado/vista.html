@@ -1,6 +1,7 @@
-<!doctype html><meta charset="utf-8"><title>Portada animada</title>
-<!-- Vista de prueba: la portada dentro de <img>, como en GitHub. ?tema=oscuro -->
-<body style="margin:0;padding:10px"><img id="p" style="width:880px;display:block">
-<script>const t = new URLSearchParams(location.search).get('tema') || 'claro';
-document.body.style.background = t === 'oscuro' ? '#0d1117' : '#fff';
-document.getElementById('p').src = `../../assets/portada-animada-${t}.svg`;</script></body>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Portada animada</title>
+<!-- Vista de prueba: la portada dentro de <picture>/<img> igual que en el README (la vertical bajo 700 px), sobre el
+     fondo claro u oscuro de GitHub. ?tema=oscuro&ancho=830 -->
+<body style="margin:0;padding:16px"><picture><source media="(max-width: 700px)" srcset="../../assets/portada-animada-movil.svg"><img id="p" src="../../assets/portada-animada.svg" style="display:block;max-width:100%"></picture>
+<script>const q = new URLSearchParams(location.search);
+document.body.style.background = q.get('tema') === 'oscuro' ? '#0d1117' : '#fff';
+document.getElementById('p').style.width = (q.get('ancho') || 830) + 'px';</script></body>
