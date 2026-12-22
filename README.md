@@ -1,46 +1,30 @@
 <a href="https://alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portada-oscuro.png"><img src="assets/portada-claro.png" alt="Vladimir Alvarado · Desarrollo aplicaciones web y móviles para El Salvador · Fundador de Alvanta Technologies"></picture></a>
 
 <p align="center">
-  <a href="https://alvantatechnologies.com"><b>alvantatechnologies.com</b></a>
-  &nbsp;·&nbsp;
-  <a href="mailto:contacto@alvantatechnologies.com">contacto@alvantatechnologies.com</a>
-  &nbsp;·&nbsp;
-  <a href="https://enlaces.alvantatechnologies.com">Redes</a>
+  <a href="https://alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-sitio-oscuro.png"><img src="assets/boton-sitio-claro.png" alt="alvantatechnologies.com" height="40"></picture></a>
+  &nbsp;
+  <a href="mailto:contacto@alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-correo-oscuro.png"><img src="assets/boton-correo-claro.png" alt="Escribime" height="40"></picture></a>
+  &nbsp;
+  <a href="https://enlaces.alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/boton-redes-oscuro.png"><img src="assets/boton-redes-claro.png" alt="Redes" height="40"></picture></a>
 </p>
 
-## Hola, soy Vladimir
+<br>
 
-Construyo aplicaciones que resuelven problemas concretos de la gente en El Salvador: desde encontrar donantes de sangre hasta comparar el precio de una medicina o llevar las finanzas de la casa. Me encargo de todo el camino, de la idea al diseño, el desarrollo, las pruebas y la publicación, pensando primero en que se usen fácil desde el celular.
+Construyo aplicaciones que resuelven problemas concretos de la gente en El Salvador: encontrar donantes de sangre, comparar el precio de una medicina, llevar las finanzas de la casa. Me encargo de todo el camino, de la idea al diseño, el desarrollo, las pruebas y la publicación, pensando primero en el celular.
 
-## Proyectos en línea
+### Proyectos en línea
 
-<table>
-  <tr>
-    <td width="50%"><a href="https://donemos.alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/donemos-oscuro.png"><img src="assets/donemos-claro.png" alt="Donemos: conecta a quien necesita donantes de sangre con donantes compatibles cerca del hospital"></picture></a></td>
-    <td width="50%"><a href="https://preciocabal.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/preciocabal-oscuro.png"><img src="assets/preciocabal-claro.png" alt="Precio Cabal: compara el precio de la misma medicina en farmacias y supermercados"></picture></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://pistofinanzas.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pisto-oscuro.png"><img src="assets/pisto-claro.png" alt="Pisto: finanzas personales para El Salvador"></picture></a></td>
-    <td width="50%"><a href="https://alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/alvanta-oscuro.png"><img src="assets/alvanta-claro.png" alt="Alvanta Technologies: sistemas web y apps a la medida"></picture></a></td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://donemos.alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/donemos-oscuro.png"><img src="assets/donemos-claro.png" alt="Donemos: conecta a quien necesita donantes de sangre con donantes compatibles cerca del hospital" width="49%"></picture></a>
+  <a href="https://preciocabal.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/preciocabal-oscuro.png"><img src="assets/preciocabal-claro.png" alt="Precio Cabal: compara el precio de la misma medicina en farmacias y supermercados" width="49%"></picture></a>
+</p>
+<p align="center">
+  <a href="https://pistofinanzas.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pisto-oscuro.png"><img src="assets/pisto-claro.png" alt="Pisto: finanzas personales para El Salvador" width="49%"></picture></a>
+  <a href="https://sanfernandotipster.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tipster-oscuro.png"><img src="assets/tipster-claro.png" alt="SanFernandoSV: sitio y panel para un tipster deportivo" width="49%"></picture></a>
+</p>
 
-<sub>El código de estos proyectos es privado. Si querés conocer cómo están hechos o trabajar conmigo, escribime.</sub>
+<p align="center"><sub>El código de estos proyectos es privado. Si querés conocer cómo están hechos o trabajar conmigo, escribime.</sub></p>
 
-## Con qué trabajo
+### Con qué trabajo
 
-| Área | Tecnologías |
-|---|---|
-| Web | HTML, CSS y JavaScript · PHP con Laravel · Blade · Tailwind |
-| Apps | Aplicaciones web instalables (PWA) · React Native con Expo |
-| Datos | MySQL · SQLite |
-| Automatización | Google Apps Script |
-| Calidad | Pruebas automáticas de punta a punta con Playwright · Revisiones de seguridad |
-
-## Cómo trabajo
-
-- **Primero el celular.** Cada pantalla se prueba en iPhone y Android antes de publicarse.
-- **Seguridad desde el inicio.** Control de acceso por roles, límites contra abuso y datos personales protegidos.
-- **Diseño claro y en español de aquí.** Para que cualquiera lo use sin manual.
-
-<p align="center"><sub>Hecho en El Salvador</sub></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-oscuro.png"><img src="assets/stack-claro.png" alt="Web: HTML, CSS, JavaScript, PHP, Laravel, Blade y Tailwind. Apps: apps instalables (PWA), React Native y Expo. Datos y automatización: MySQL, SQLite y Google Apps Script. Calidad: pruebas automáticas con Playwright y revisiones de seguridad."></picture>
