@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Portada animada</title>
+<!-- Vista de prueba: la portada dentro de <img>, como en GitHub. ?tema=oscuro -->
+<body style="margin:0;padding:10px"><img id="p" style="width:880px;display:block">
+<script>const t = new URLSearchParams(location.search).get('tema') || 'claro';
+document.body.style.background = t === 'oscuro' ? '#0d1117' : '#fff';
+document.getElementById('p').src = `../../assets/portada-animada-${t}.svg`;</script></body>
