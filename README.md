@@ -1,24 +1,31 @@
-<a href="https://alvantatechnologies.com"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/portada-movil-oscuro.png"><source media="(max-width: 700px)" srcset="assets/portada-movil-claro.png"><source media="(prefers-color-scheme: dark)" srcset="assets/portada-oscuro.png"><img src="assets/portada-claro.png" alt="Vladimir Alvarado · Alvanta Technologies, El Salvador. Desarrollo aplicaciones web y móviles que resuelven problemas reales, de la idea a la publicación. 4 productos en línea · Primero el celular · Seguridad desde el inicio."></picture></a>
+<a href="https://alvantatechnologies.com"><picture><source media="(max-width: 700px)" srcset="assets/cabecera-movil.png"><img src="assets/cabecera.png" alt="Vladimir Alvarado. Desarrollo web y móvil, El Salvador. Alvanta Technologies."></picture></a>
 
-<p align="center"><a href="https://alvantatechnologies.com"><b>alvantatechnologies.com</b></a> &nbsp;·&nbsp; <a href="mailto:contacto@alvantatechnologies.com">contacto@alvantatechnologies.com</a> &nbsp;·&nbsp; <a href="https://enlaces.alvantatechnologies.com">Redes</a></p>
+Desarrollo aplicaciones web y móviles para negocios y organizaciones de El Salvador, desde la idea hasta que están en línea y en manos de la gente.
 
-### Qué hago
-
-<picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/servicios-movil-oscuro.png"><source media="(max-width: 700px)" srcset="assets/servicios-movil-claro.png"><source media="(prefers-color-scheme: dark)" srcset="assets/servicios-oscuro.png"><img src="assets/servicios-claro.png" alt="Sistemas web a la medida de cada negocio: paneles, tiendas, reservas y sistemas internos. Apps para el celular: se instalan desde el navegador y funcionan como una app. Automatización: lo que hoy se hace a mano, resuelto con formularios, reportes y avisos automáticos."></picture>
+[alvantatechnologies.com](https://alvantatechnologies.com) &nbsp;·&nbsp; [contacto@alvantatechnologies.com](mailto:contacto@alvantatechnologies.com) &nbsp;·&nbsp; [Redes](https://enlaces.alvantatechnologies.com)
 
 ### Proyectos en línea
 
-<p align="center">
-  <a href="https://donemos.alvantatechnologies.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/donemos-oscuro.png"><img src="assets/donemos-claro.png" alt="Donemos: conecta a quien necesita donantes de sangre con donantes compatibles cerca del hospital" width="400"></picture></a>
-  <a href="https://preciocabal.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/preciocabal-oscuro.png"><img src="assets/preciocabal-claro.png" alt="Precio Cabal: compara el precio de la misma medicina en farmacias y supermercados" width="400"></picture></a>
+<p>
+  <a href="https://donemos.alvantatechnologies.com"><img src="assets/proyecto-donemos.png" alt="Donemos: donantes de sangre compatibles cerca del hospital" width="380"></a>
+  <a href="https://preciocabal.com"><img src="assets/proyecto-preciocabal.png" alt="Precio Cabal: el precio de la misma medicina en farmacias y supermercados" width="380"></a>
 </p>
-<p align="center">
-  <a href="https://pistofinanzas.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pisto-oscuro.png"><img src="assets/pisto-claro.png" alt="Pisto: finanzas personales para El Salvador" width="400"></picture></a>
-  <a href="https://sanfernandotipster.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tipster-oscuro.png"><img src="assets/tipster-claro.png" alt="SanFernandoSV: sitio y panel para un tipster deportivo, hecho para un cliente" width="400"></picture></a>
+<p>
+  <a href="https://pistofinanzas.com"><img src="assets/proyecto-pisto.png" alt="Pisto: finanzas personales" width="380"></a>
+  <a href="https://sanfernandotipster.com"><img src="assets/proyecto-tipster.png" alt="SanFernandoSV: sitio y panel para un tipster deportivo, hecho para un cliente" width="380"></a>
 </p>
 
-<p align="center"><sub>Tocá cada proyecto para abrirlo. El código es privado; si querés conocer cómo está hecho o trabajar conmigo, escribime.</sub></p>
+<sub>El código de estos proyectos es privado. Si querés saber cómo están hechos o trabajar conmigo, escribime.</sub>
+
+### Qué hago
+
+- **Sistemas web a la medida:** paneles, tiendas en línea, reservas y sistemas internos.
+- **Apps para el celular:** se instalan desde el navegador y funcionan como una app, con avisos.
+- **Automatización:** formularios, reportes y avisos que reemplazan el trabajo hecho a mano.
 
 ### Con qué trabajo
 
-<picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/stack-movil-oscuro.png"><source media="(max-width: 700px)" srcset="assets/stack-movil-claro.png"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-oscuro.png"><img src="assets/stack-claro.png" alt="Web: HTML, CSS, JavaScript, PHP, Laravel, Blade y Tailwind. Apps: apps instalables (PWA), React Native y Expo. Datos: MySQL, SQLite, Cloudflare D1 y Google Apps Script. Calidad: pruebas automáticas con Playwright y revisiones de seguridad."></picture>
+**Web:** HTML, CSS, JavaScript, PHP, Laravel, Blade y Tailwind  
+**Apps:** apps instalables (PWA), React Native y Expo  
+**Datos:** MySQL, SQLite, Cloudflare D1 y Google Apps Script  
+**Calidad:** pruebas automáticas con Playwright y revisiones de seguridad
