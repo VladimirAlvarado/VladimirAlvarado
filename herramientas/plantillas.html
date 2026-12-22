@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:D;src:url(InterDisplay-Bold.woff2);font-weight:700}
+@font-face{font-family:D;src:url(InterDisplay-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:D;src:url(InterDisplay-SemiBold.woff2);font-weight:600}
+@font-face{font-family:T;src:url(InterVariable.woff2);font-weight:100 900}
+:root{--fondo:#FFFFFF;--tarjeta:#FFFFFF;--borde:#D0D7DE;--tinta:#0B1B33;--tinta-2:#4A5668;--tinta-3:#6E7781;--azul:#011C3F;--acento:#1F6FEB;--suave:#F6F8FA}
+.oscuro{--fondo:#0D1117;--tarjeta:#161B22;--borde:#30363D;--tinta:#F0F6FC;--tinta-2:#B1BAC4;--tinta-3:#8B949E;--suave:#161B22;--acento:#58A6FF}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;font-family:T,sans-serif;-webkit-font-smoothing:antialiased}
+.pieza{background:var(--fondo);color:var(--tinta)}
+
+/* Portada */
+.portada{width:1280px;height:340px;padding:56px 64px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--borde);border-radius:20px;position:relative;overflow:hidden}
+.portada::after{content:"";position:absolute;left:64px;right:64px;bottom:0;height:6px;border-radius:6px 6px 0 0;background:var(--azul)}
+.oscuro .portada::after{background:var(--acento)}
+.portada h1{margin:0;font-family:D;font-weight:800;font-size:76px;letter-spacing:-.035em;line-height:1}
+.portada .rol{margin:18px 0 0;font-family:D;font-weight:600;font-size:30px;letter-spacing:-.01em;color:var(--tinta-2)}
+.portada .datos{margin:26px 0 0;display:flex;gap:22px;font-size:20px;color:var(--tinta-3)}
+.portada .datos b{color:var(--tinta);font-weight:600}
+.portada .logo{width:360px}
+
+/* Tarjeta de proyecto */
+.tarjeta{width:620px;height:520px;border:1px solid var(--borde);border-radius:20px;overflow:hidden;background:var(--tarjeta);display:flex;flex-direction:column}
+.escena{flex:1;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
+.telefono{width:200px;height:300px;margin-bottom:-60px;border-radius:30px;border:8px solid #111;background:#111;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.telefono img{width:100%;display:block}
+.navegador{width:520px;height:300px;margin-bottom:-40px;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.navegador .barra{height:26px;background:#E9ECEF;display:flex;align-items:center;gap:6px;padding:0 10px}
+.navegador .barra i{width:9px;height:9px;border-radius:50%;background:#C9CED4}
+.navegador img{width:100%;display:block}
+.texto{flex:none;height:168px;padding:22px 28px 24px;border-top:1px solid var(--borde)}
+.texto h2{margin:0;font-family:D;font-weight:700;font-size:30px;letter-spacing:-.02em}
+.texto p{margin:6px 0 0;font-size:18px;line-height:1.4;color:var(--tinta-2)}
+.texto .dominio{margin-top:12px;font-size:17px;font-weight:600;color:var(--acento)}
+
+/* Botones de contacto */
+.botones{display:flex;gap:14px;padding:4px}
+.boton{height:52px;padding:0 24px;border-radius:26px;display:flex;align-items:center;font-family:D;font-weight:600;font-size:19px;border:1px solid var(--borde);color:var(--tinta);background:var(--tarjeta)}
+.boton.principal{background:var(--azul);color:#fff;border-color:var(--azul)}
+.oscuro .boton.principal{background:var(--acento);border-color:var(--acento);color:#0D1117}
+</style></head>
+<body>
+<div id="lienzo"></div>
+<script>
+const q = new URLSearchParams(location.search), tema = q.get('tema') === 'oscuro' ? 'oscuro' : '';
+document.body.className = tema;
+const PROYECTOS = {
+  donemos: { nombre: 'Donemos', texto: 'Conecta a quien necesita donantes de sangre con donantes compatibles cerca del hospital.', dominio: 'donemos.alvantatechnologies.com', fondo: '#FCE9EC', captura: 'capturas/donemos-app.png', tipo: 'telefono' },
+  preciocabal: { nombre: 'Precio Cabal', texto: 'Compara el precio de la misma medicina en farmacias y supermercados.', dominio: 'preciocabal.com', fondo: '#E7EEF9', captura: 'capturas/preciocabal-pc.png', tipo: 'navegador' },
+  pisto: { nombre: 'Pisto', texto: 'Finanzas personales para El Salvador: gastos, presupuestos y metas.', dominio: 'pistofinanzas.com', fondo: '#E8EEFB', captura: 'capturas/pisto-cel.png', tipo: 'telefono' },
+  alvanta: { nombre: 'Alvanta Technologies', texto: 'Mi empresa: sistemas web y apps a la medida de cada negocio.', dominio: 'alvantatechnologies.com', fondo: '#E6EBF2', captura: 'capturas/alvanta-pc.png', tipo: 'navegador' },
+};
+const que = q.get('que');
+let html = '';
+if (que === 'portada') {
+  html = `<div class="pieza portada"><div><h1>Vladimir Alvarado</h1><p class="rol">Desarrollo aplicaciones web y móviles para El Salvador</p>
+    <p class="datos"><span><b>Fundador de Alvanta Technologies</b></span><span>San Salvador, El Salvador</span></p></div>
+    <img class="logo" src="${tema ? 'logo-blanco.png' : 'logo-color.png'}" alt=""></div>`;
+} else if (que === 'botones') {
+  html = `<div class="pieza botones" style="background:transparent"><span class="boton principal">alvantatechnologies.com</span><span class="boton">Escribime</span><span class="boton">Redes</span></div>`;
+} else if (PROYECTOS[que]) {
+  const p = PROYECTOS[que];
+  const disp = p.tipo === 'telefono' ? `<div class="telefono"><img src="${p.captura}"></div>` : `<div class="navegador"><div class="barra"><i></i><i></i><i></i></div><img src="${p.captura}"></div>`;
+  html = `<div class="pieza tarjeta"><div class="escena" style="background:${tema ? '#1C2128' : p.fondo}">${disp}</div><div class="texto"><h2>${p.nombre}</h2><p>${p.texto}</p><div class="dominio">${p.dominio}  ›</div></div></div>`;
+}
+document.getElementById('lienzo').innerHTML = html;
+</script>
+</body></html>
