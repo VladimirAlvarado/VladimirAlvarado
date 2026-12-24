@@ -15,6 +15,14 @@ Desarrollo aplicaciones web y móviles para negocios y organizaciones de El Salv
   <a href="https://sanfernandotipster.com"><img src="assets/proyecto-tipster.png" alt="SanFernandoSV: sitio y panel para un tipster deportivo, hecho para un cliente" width="380"></a>
 </p>
 
+### En desarrollo
+
+<p>
+  <img src="assets/proyecto-patitas.png" alt="Patitas: cartilla de salud digital para mascotas" width="380">
+</p>
+
+Patitas lleva las vacunas, los pesos y las consultas de cada mascota, avisa antes de la próxima dosis, trae guías de primeros auxilios y muestra las clínicas veterinarias cercanas. Es gratuita y se puede usar sin conexión.
+
 <sub>El código de estos proyectos es privado. Si querés saber cómo están hechos o trabajar conmigo, escribime.</sub>
 
 ### Qué hago

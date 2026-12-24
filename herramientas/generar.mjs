@@ -4,7 +4,7 @@ import { chromium } from '/Users/vladimiralvarado/Desktop/SistemasPersonales/Com
 const aqui = new URL('.', import.meta.url).pathname;
 const b = await chromium.launch({ channel: 'chrome' });
 const p = await b.newPage({ viewport: { width: 1700, height: 700 }, deviceScaleFactor: 2 });
-for (const que of ['cabecera', 'cabecera-movil', 'donemos', 'preciocabal', 'pisto', 'tipster']) {
+for (const que of ['cabecera', 'cabecera-movil', 'donemos', 'preciocabal', 'pisto', 'tipster', 'patitas']) {
   await p.goto(`file://${aqui}plantillas.html?que=${que}`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
   await p.locator('.pieza').screenshot({ path: `${aqui}../assets/${que.startsWith('cabecera') ? que : 'proyecto-' + que}.png`, omitBackground: true });
 }
